@@ -63,7 +63,7 @@ final class DualCameraProfile {
             PhysicalLens main = lenses.get(lenses.size() - 1);
             if (main.focalLength / wide.focalLength < 1.6f) continue;
 
-            List<CaptureResult.Key<?>> resultKeys = logical.get(CameraCharacteristics.REQUEST_AVAILABLE_RESULT_KEYS);
+            List<CaptureResult.Key<?>> resultKeys = logical.getAvailableCaptureResultKeys();
             if (resultKeys == null || !resultKeys.contains(CaptureResult.LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID)) {
                 continue;
             }
